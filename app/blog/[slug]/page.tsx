@@ -38,12 +38,15 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       </article>
 
       <hr className="my-12 border-muted/20" />
-      <div className="bg-muted/5 rounded-2xl p-8 border border-muted/10">
-        <h3 className="text-xl font-bold mb-4">Interações</h3>
-        <p className="text-sm text-muted">Likes e comentários temporariamente desabilitados enquanto o banco de dados é configurado.</p>
-        <button className="mt-4 px-4 py-2 bg-primary/20 text-primary font-medium rounded-full cursor-not-allowed opacity-50">
-          ♥ Curtir
-        </button>
+      <div className="bg-muted/5 rounded-2xl p-8 border border-muted/10 text-center">
+        <h3 className="text-xl font-bold mb-3">Gostou do conteúdo?</h3>
+        <p className="text-muted mb-6">Tem uma ideia, projeto ou só quer trocar uma ideia? Me manda uma mensagem.</p>
+        <Link
+          href="/contact"
+          className="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 hover:-translate-y-0.5"
+        >
+          Entre em Contato →
+        </Link>
       </div>
     </div>
   );
