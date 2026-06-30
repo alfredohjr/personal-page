@@ -53,7 +53,7 @@ export default function ContactPage() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6 max-w-md mx-auto text-left">
           {/* Honeypot: invisível para humanos, bots preenchem */}
-          <div aria-hidden="true" style={{ position: "absolute", opacity: 0, pointerEvents: "none", tabIndex: -1 }}>
+          <div aria-hidden="true" style={{ position: "absolute", opacity: 0, pointerEvents: "none" }}>
             <label htmlFor="website">Website</label>
             <input
               type="text"
