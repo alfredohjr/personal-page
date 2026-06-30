@@ -1,8 +1,6 @@
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 // Rate limiter: máximo 3 envios por IP a cada 10 minutos
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 3;
@@ -43,6 +41,8 @@ export async function POST(req: NextRequest) {
   if (!name || !email || !message) {
     return NextResponse.json({ error: "Todos os campos são obrigatórios." }, { status: 400 });
   }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   const { error } = await resend.emails.send({
     from: "Site Pessoal <contato@alfredohjr.dev>",
