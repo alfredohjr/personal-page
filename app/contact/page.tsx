@@ -5,7 +5,7 @@ import { useState } from "react";
 type Status = "idle" | "loading" | "success" | "error";
 
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
     }
 
     setStatus("success");
-    setForm({ name: "", email: "", message: "" });
+    setForm({ name: "", email: "", message: "", website: "" });
   }
 
   return (
@@ -52,6 +52,19 @@ export default function ContactPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6 max-w-md mx-auto text-left">
+          {/* Honeypot: invisível para humanos, bots preenchem */}
+          <div aria-hidden="true" style={{ position: "absolute", opacity: 0, pointerEvents: "none", tabIndex: -1 }}>
+            <label htmlFor="website">Website</label>
+            <input
+              type="text"
+              id="website"
+              name="website"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              autoComplete="off"
+              tabIndex={-1}
+            />
+          </div>
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-foreground/80 mb-2">Nome</label>
             <input
